@@ -264,7 +264,7 @@ export const PORTFOLIO_DATA: PortfolioProps = {
       hrefLabel: "view code on GitHub",
     },
     {
-      name: "Client SMM Pages",
+      name: "Client SM Pages",
       tagline: "Managed Instagram & YouTube channels.",
       kind: "Social Media Management · Content",
       year: "2025",
@@ -283,7 +283,7 @@ export const PORTFOLIO_DATA: PortfolioProps = {
       images: [U + "1563986768609-322da13575f3"],
       screens: ["cover", "feed", "detail"],
       accent: "#9333ea",
-      tag: "SMM · live links",
+      tag: "SM · live links",
       href: "https://drive.google.com/drive/folders/1XwluQIK5tAXR2iP1ARj84_A-8cKR0DIh?usp=sharing",
       hrefLabel: "open full sample Drive",
     },
