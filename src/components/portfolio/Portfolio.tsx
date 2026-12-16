@@ -2119,7 +2119,7 @@ function Facts({ info, facts, note }: { info: SheetInfo; facts: MgnFact[]; note:
         </div>
         <div className="mgn-fact-grid">
           {facts.map((f, i) => (
-            <button className="mgn-fact" key={i} data-ink data-rise onClick={redraw} aria-label={f.text + " (draw again)"}>
+            <button className="mgn-fact" key={i} data-ink onClick={redraw} aria-label={f.text + " (draw again)"}>
               <Doodle kind={f.doodle} />
               <span className="mgn-fact-t mgn-hand">
                 <span className="mgn-write">{f.text}</span>
@@ -2504,6 +2504,54 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
         })
       }
 
+      // skills tool icons pop in like tactile stamps
+      q(".mgn-tools").forEach((box) => {
+        const items = box.querySelectorAll(".mgn-tool")
+        if (!items.length) return
+        gsap.from(items, {
+          scale: 0.45,
+          y: 22,
+          rotation: -16,
+          autoAlpha: 0,
+          duration: 0.65,
+          ease: "back.out(2)",
+          stagger: 0.06,
+          clearProps: "transform",
+          scrollTrigger: { trigger: box, start: "top 86%", once: true },
+        })
+      })
+
+      // fun fact cards fan in with playful tilt
+      q(".mgn-fact-grid").forEach((grid) => {
+        const cards = grid.querySelectorAll(".mgn-fact")
+        if (!cards.length) return
+        gsap.from(cards, {
+          y: 54,
+          scale: 0.86,
+          rotation: (i: number) => (i % 2 ? 10 : -10),
+          autoAlpha: 0,
+          duration: 0.8,
+          ease: "back.out(1.5)",
+          stagger: 0.09,
+          clearProps: "transform",
+          scrollTrigger: { trigger: grid, start: "top 86%", once: true },
+        })
+      })
+
+      // language rows slide in cleanly
+      q(".mgn-langs").forEach((wrap) => {
+        const rows = wrap.querySelectorAll(".mgn-lang")
+        if (!rows.length) return
+        gsap.from(rows, {
+          x: -24,
+          autoAlpha: 0,
+          duration: 0.7,
+          ease: "power3.out",
+          stagger: 0.1,
+          scrollTrigger: { trigger: wrap, start: "top 88%", once: true },
+        })
+      })
+
       // night sheets grow from a rounded card into full bleed
       q('.mgn-sheet-bg[data-morph="true"]').forEach((bg) => {
         gsap.fromTo(
@@ -2551,6 +2599,17 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
         if (front) gsap.fromTo(front, { rotationY: -40, rotationX: 12, scale: 0.86 }, { rotationY: 0, rotationX: 0, scale: 1, ease: "power2.out", scrollTrigger: { ...scrub } })
         const sides = sec.querySelectorAll('.mgn-trio-p:not([data-slot="1"])')
         sides.forEach((el, i) => gsap.fromTo(el, { xPercent: i ? -70 : 70 }, { xPercent: 0, ease: "power3.out", scrollTrigger: { ...scrub } }))
+        // non-trio previews (desktop browser, video carousel, link card, single phone) get a scroll-scrubbed 3D card tilt-in
+        if (!front) {
+          const preview = sec.querySelector(".mgn-trio")
+          if (preview) {
+            gsap.fromTo(
+              preview,
+              { rotationX: 12, rotationY: -8, scale: 0.9, y: 42 },
+              { rotationX: 0, rotationY: 0, scale: 1, y: 0, ease: "power2.out", scrollTrigger: { ...scrub } },
+            )
+          }
+        }
       })
     })
     } catch {
