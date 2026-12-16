@@ -721,7 +721,7 @@ const CSS = `
 .mgn-hint{display:flex;align-items:center;gap:6px;font-family:var(--mgn-hand);font-size:22px;letter-spacing:0;color:var(--mgn-pen)}
 .mgn-hint svg{width:22px;height:40px;animation:mgn-bob 2.2s ease-in-out infinite}
 @keyframes mgn-bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
-.mgn-cover-doodles{display:none;position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.mgn-cover-doodles{display:block;position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .mgn-doodle{position:absolute;color:var(--mgn-pen);opacity:.62;will-change:transform}
 .mgn-doodle svg{display:block;width:100%;height:100%;overflow:visible}
 .mgn-doodle-tag{position:absolute;font-family:var(--mgn-hand);font-size:15px;line-height:1;color:var(--mgn-pen);opacity:.72;white-space:nowrap}
@@ -887,7 +887,7 @@ const CSS = `
   .mgn-books{justify-self:center;margin-inline:auto;width:min(80%,320px)}
   .mgn-letter{justify-self:start}
   .mgn-hello-copy .mgn-p{text-align:left;hyphens:manual}
-  .mgn-sig{right:2%}
+  .mgn-sig{right:2%;top:-.85em}
   .mgn-row{flex-wrap:wrap;align-content:center;gap:34px 18px}
   .mgn-card{width:clamp(76px,25cqi,170px)}
   .mgn-deal-head,.mgn-facts-head{flex-direction:column;align-items:flex-start}
@@ -901,6 +901,7 @@ const CSS = `
   .mgn-cover-doodles{display:block}
 }
 @container (max-width:520px){
+  .mgn-sig{right:2%;top:-1.18em;font-size:clamp(22px,6cqi,30px)}
   .mgn-bar{grid-template-columns:auto 1fr;font-size:11px}
   .mgn-bar>:first-child{display:none}
   .mgn-bar>:nth-child(2){justify-self:start}
@@ -1573,7 +1574,7 @@ function Cover({ info, title, name, role, year, location, docLabel, inkTrail }: 
         </div>
 
         {/* Lower zone: terminal, social growth, paper plane & sparkles */}
-        <div className="mgn-doodle mgn-doodle--b" style={{ bottom: "26%", left: "9%", width: 52, height: 40, ["--r" as string]: "-6deg" }}>
+        <div className="mgn-doodle mgn-doodle--b" style={{ bottom: "18%", left: "8%", width: 52, height: 40, ["--r" as string]: "-6deg" }}>
           <svg viewBox="0 0 54 42" className="mgn-ink">
             <rect x="3" y="4" width="48" height="34" rx="5" />
             <path d="M3 13h48" />
@@ -1584,7 +1585,7 @@ function Cover({ info, title, name, role, year, location, docLabel, inkTrail }: 
           <span className="mgn-doodle-tag" style={{ bottom: "-18px", left: "4px" }}>build</span>
         </div>
 
-        <div className="mgn-doodle mgn-doodle--a" style={{ bottom: "25%", right: "10%", width: 46, height: 42, ["--r" as string]: "7deg" }}>
+        <div className="mgn-doodle mgn-doodle--a" style={{ bottom: "18%", right: "9%", width: 46, height: 42, ["--r" as string]: "7deg" }}>
           <svg viewBox="0 0 48 44" className="mgn-ink">
             <path d="M24 37S7 26.5 7 15.5A8.5 8.5 0 0 1 24 12a8.5 8.5 0 0 1 17 3.5C41 26.5 24 37 24 37z" style={{ fill: "var(--mgn-pen)", fillOpacity: 0.14 }} />
             <path d="M33 6l3-4M38 10l4-1" />
@@ -1592,14 +1593,14 @@ function Cover({ info, title, name, role, year, location, docLabel, inkTrail }: 
           <span className="mgn-doodle-tag" style={{ bottom: "-17px", right: "4px" }}>smm</span>
         </div>
 
-        <div className="mgn-doodle mgn-doodle--c" style={{ bottom: "16%", left: "42%", width: 42, height: 34, ["--r" as string]: "-10deg", opacity: 0.52 }}>
+        <div className="mgn-doodle mgn-doodle--c" style={{ bottom: "14%", left: "34%", width: 42, height: 34, ["--r" as string]: "-10deg", opacity: 0.52 }}>
           <svg viewBox="0 0 44 36" className="mgn-ink">
             <path d="M4 18L39 5 27 31l-7-9z" style={{ fill: "var(--mgn-pen)", fillOpacity: 0.1 }} />
             <path d="M39 5L20 22" />
           </svg>
         </div>
 
-        <div className="mgn-doodle mgn-doodle--a" style={{ bottom: "15%", left: "16%", width: 22, height: 22, ["--r" as string]: "12deg", opacity: 0.45 }}>
+        <div className="mgn-doodle mgn-doodle--a" style={{ bottom: "14%", right: "32%", width: 22, height: 22, ["--r" as string]: "12deg", opacity: 0.45 }}>
           <svg viewBox="0 0 24 24" className="mgn-ink">
             <path d="M12 2v20M2 12h20" />
           </svg>
