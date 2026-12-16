@@ -892,8 +892,9 @@ const CSS = `
   .mgn-letter{justify-self:start}
   .mgn-hello-copy .mgn-p{text-align:left;hyphens:manual}
   .mgn-sig{right:2%;top:-.85em}
-  .mgn-row{flex-wrap:wrap;align-content:center;gap:34px 18px}
+  .mgn-row{flex-wrap:wrap;align-content:center;gap:28px 18px;padding-top:24px}
   .mgn-card{width:clamp(76px,25cqi,170px)}
+  .mgn-card-tag{display:none}
   .mgn-deal-head,.mgn-facts-head{flex-direction:column;align-items:flex-start}
   .mgn-facts-head .mgn-hd{order:-1}
   .mgn-deal-note{text-align:left}
@@ -916,6 +917,9 @@ const CSS = `
   .mgn-row{gap:22px 12px}
   .mgn-deal-stage{padding-top:64px}
   .mgn-card-tag{display:none}
+  .mgn-links{gap:8px 10px}
+  .mgn-links a{padding:5px 12px;border:1px solid color-mix(in oklab,var(--mgn-pen) 35%,transparent);border-radius:999px;font-size:17px;background:color-mix(in oklab,var(--mgn-pen) 6%,transparent)}
+  .mgn-links a .mgn-mk{display:none}
   .mgn-lang{grid-template-columns:5.5em 3em minmax(0,1fr)}
   .mgn-qr-wrap{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
   .mgn-cvnote{max-width:none}
