@@ -875,6 +875,10 @@ const CSS = `
 .mgn-links a{position:relative;font-family:var(--mgn-hand);font-size:clamp(20px,2cqi,28px);color:var(--mgn-pen)}
 .mgn-links a .mgn-draw{stroke-dashoffset:1;transition:stroke-dashoffset .45s cubic-bezier(.6,0,.2,1)}
 .mgn-links a:hover .mgn-draw,.mgn-links a:focus-visible .mgn-draw{stroke-dashoffset:0}
+.mgn-cv-btn{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(18px,2.2cqi,28px);padding:10px 20px;border:1.5px solid var(--mgn-pen);border-radius:999px;font-family:var(--mgn-body);font-size:clamp(13px,1.08cqi,15px);font-weight:500;color:var(--fg);background:transparent;transition:background .25s ease,color .25s ease,transform .25s ease}
+.mgn-cv-btn svg{width:16px;height:16px;stroke:var(--mgn-pen);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s ease}
+.mgn-cv-btn:hover,.mgn-cv-btn:focus-visible{background:var(--mgn-pen);color:#fff;transform:translateY(-2px)}
+.mgn-cv-btn:hover svg,.mgn-cv-btn:focus-visible svg{stroke:#fff}
 .mgn-letter{font-size:clamp(21px,2.05cqi,30px);line-height:1.22;max-width:21em;justify-self:end}
 .mgn-letter p{margin:0 0 .8em}
 .mgn-signature{position:relative;display:inline-block;font-size:1.5em;margin-top:.2em;transform:rotate(-4deg)}
@@ -2157,6 +2161,15 @@ function Thanks({ info, thanks, portrait, name, email, emailHref, links, letter,
               ))}
             </div>
           )}
+          <div>
+            <a className="mgn-cv-btn" href="/Abhi_Namdev_Resume.pdf" download="Abhi_Namdev_Resume.pdf">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
+                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              </svg>
+              Download CV
+            </a>
+          </div>
         </div>
         <div className="mgn-letter mgn-hand" data-ink>
           {paras.map((t, i) => (
