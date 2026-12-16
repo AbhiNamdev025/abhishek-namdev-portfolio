@@ -2314,7 +2314,7 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
     thanks = DEFAULTS.thanks,
     email = DEFAULTS.email,
     emailHref,
-    whatsapp,
+    callHref,
     links = DEFAULTS.links,
     letter = DEFAULTS.letter,
     sections = DEFAULTS.sections,
@@ -2655,13 +2655,11 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
       {fontHref && <link rel="stylesheet" href={fontHref} />}
       <style>{CSS}</style>
       <Chrome year={year} docLabel={docLabel} name={name} items={items} secRef={secRef} onJump={jump} />
-      {whatsapp && (
+      {callHref && (
         <a
-          href={whatsapp}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Chat on WhatsApp"
-          title="Chat on WhatsApp"
+          href={callHref}
+          aria-label="Call 8307070250"
+          title="Call 8307070250"
           style={{
             position: "fixed",
             right: "clamp(16px, 2.5vw, 28px)",
@@ -2672,13 +2670,13 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
             display: "grid",
             placeItems: "center",
             borderRadius: "50%",
-            background: "#25D366",
-            color: "#0b2415",
+            background: "var(--mgn-pen, #7d84ef)",
+            color: "#ffffff",
             boxShadow: "0 10px 28px rgba(0,0,0,.28)",
           }}
         >
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12.03 2C6.5 2 2 6.46 2 11.96c0 1.98.58 3.91 1.68 5.56L2.5 22l4.62-1.15a10.04 10.04 0 0 0 4.91 1.28h.01c5.52 0 10.02-4.46 10.02-9.96C22.06 6.46 17.56 2 12.03 2Zm5.84 14.12c-.25.7-1.45 1.34-2 1.41-.51.07-1.15.1-1.86-.12-.43-.14-.98-.32-1.69-.62-2.97-1.28-4.91-4.26-5.06-4.46-.15-.2-1.21-1.6-1.21-3.05 0-1.45.76-2.17 1.03-2.47.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.13.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.08.12.08.7-.17 1.4Z" />
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z" />
           </svg>
         </a>
       )}

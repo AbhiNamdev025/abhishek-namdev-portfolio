@@ -76,7 +76,7 @@ export type PortfolioProps = {
   thanks?: string
   email?: string
   emailHref?: string
-  whatsapp?: string
+  callHref?: string
   links?: MgnLink[]
   letter?: string
   signature?: string

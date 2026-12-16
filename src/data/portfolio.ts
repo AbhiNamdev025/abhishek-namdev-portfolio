@@ -1,8 +1,7 @@
 import type { PortfolioProps } from "@/types/portfolio"
 
 const U = "https://images.unsplash.com/photo-"
-const WHATSAPP_URL =
-  "https://wa.me/919812409496?text=Hi%20Abhishek%2C%20saw%20your%20portfolio%2C%20let's%20connect!"
+const CALL_URL = "tel:+918307070250"
 const MAILTO_URL =
   "mailto:namdevabhi025@gmail.com?subject=Project%20Inquiry%20from%20Portfolio&body=Hi%20Abhishek%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect!"
 
@@ -57,8 +56,8 @@ export const PORTFOLIO_DATA: PortfolioProps = {
       period: "09/2023 — Present",
     },
   ],
-  cvUrl: WHATSAPP_URL,
-  cvNote: "scan to message on WhatsApp",
+  cvUrl: CALL_URL,
+  cvNote: "scan to call 8307070250",
   languages: [
     { name: "Hindi", level: "native", value: 1 },
     { name: "English", level: "fluent", value: 0.92 },
@@ -270,7 +269,7 @@ export const PORTFOLIO_DATA: PortfolioProps = {
       year: "2025",
       layout: "links",
       summary:
-        "Managed content calendars, reels, and audience growth for [live Instagram & YouTube brand pages]—plus *several confidential client accounts* whose samples are available via Drive or WhatsApp.",
+        "Managed content calendars, reels, and audience growth for [live Instagram & YouTube brand pages]—plus *several confidential client accounts* whose samples are available via Drive or direct call.",
       challenge:
         "Balance distinct brand voices across tech, innovation, and travel creators.",
       profileLinks: [
@@ -300,12 +299,12 @@ export const PORTFOLIO_DATA: PortfolioProps = {
   thanks: "Thank you",
   email: "namdevabhi025@gmail.com",
   emailHref: MAILTO_URL,
-  whatsapp: WHATSAPP_URL,
+  callHref: CALL_URL,
   links: [
     { label: "Email", href: MAILTO_URL },
     { label: "GitHub", href: "https://github.com/AbhiNamdev025" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/abhinamdev025/" },
-    { label: "WhatsApp", href: WHATSAPP_URL },
+    { label: "Call 8307070250", href: CALL_URL },
     {
       label: "Samples Drive",
       href: "https://drive.google.com/drive/folders/1XwluQIK5tAXR2iP1ARj84_A-8cKR0DIh?usp=sharing",
@@ -316,6 +315,6 @@ export const PORTFOLIO_DATA: PortfolioProps = {
     { label: "YT @Travelwithharpreet", href: "https://www.youtube.com/@Travelwithharpreet" },
   ],
   letter:
-    "Thanks for taking the time to explore my work.\n\nWith 1+ year of full-time MERN Stack engineering at CodroidHub and 10+ delivered client systems across SaaS, ERP, CRM, POS, and healthcare, I build primarily with clean manual engineering—and use AI-assisted workflows when tight deadlines or rapid goals call for it.\n\nBeyond the public profiles linked here (@codroidhub, @devarshinnovations, @travel.with.harpreet), I also manage several undisclosed client pages—reach out via the WhatsApp icon, scan the QR code, or email me at namdevabhi025@gmail.com for more!",
+    "Thanks for taking the time to explore my work.\n\nWith 1+ year of full-time MERN Stack engineering at CodroidHub and 10+ delivered client systems across SaaS, ERP, CRM, POS, and healthcare, I build primarily with clean manual engineering—and use AI-assisted workflows when tight deadlines or rapid goals call for it.\n\nBeyond the public profiles linked here (@codroidhub, @devarshinnovations, @travel.with.harpreet), I also manage several undisclosed client pages—reach out via the Call button, scan the QR code, or email me at namdevabhi025@gmail.com for more!",
   signature: "Abhishek Namdev",
 }
