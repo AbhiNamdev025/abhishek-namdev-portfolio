@@ -2445,7 +2445,7 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
       // headings: characters rise, the underline goes from nervous to sure
       q(".mgn-hd").forEach((hd) => {
         play(
-          gsap.timeline({ scrollTrigger: { trigger: hd, start: "top 88%", once: true } }),
+          gsap.timeline({ scrollTrigger: { trigger: hd, start: "top 88%", end: "bottom 10%", toggleActions: "play reverse play reverse" } }),
           hd.querySelectorAll(".mgn-ci"),
           { yPercent: 118, rotate: 6 },
           { yPercent: 0, rotate: 0, duration: 1.05, ease: "expo.out", stagger: 0.035 },
@@ -2460,13 +2460,13 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
         }
       })
 
-      // the pen: every [data-ink] group writes, then draws, once
+      // the pen: every [data-ink] group writes and draws on scroll down & up
       q("[data-ink]").forEach((g) => {
         const own = (s: string) => Array.from(g.querySelectorAll(s)).filter((el) => el.closest("[data-ink]") === g)
         const writes = own(".mgn-write")
         const lines = own(".mgn-write-v")
         const strokes = own(".mgn-draw")
-        const tl = gsap.timeline({ scrollTrigger: { trigger: g, start: "top 84%", once: true } })
+        const tl = gsap.timeline({ scrollTrigger: { trigger: g, start: "top 86%", end: "bottom 10%", toggleActions: "play reverse play reverse" } })
         play(tl, lines, { clipPath: "inset(-10% -6% 100% -6%)" }, { clipPath: "inset(-10% -6% -10% -6%)", duration: 1.5, ease: "power1.inOut", stagger: 0.55 }, 0)
         play(tl, writes, { clipPath: W0 }, { clipPath: W1, duration: 0.95, ease: "power1.inOut", stagger: 0.16 }, lines.length ? ">-0.3" : 0)
         play(tl, strokes, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut", stagger: 0.1 }, lines.length ? ">-0.4" : 0.2)
@@ -2482,25 +2482,23 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
           v,
           duration: 1.8,
           ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 90%", once: true },
+          scrollTrigger: { trigger: el, start: "top 90%", end: "bottom 10%", toggleActions: "play reverse play reverse" },
           onUpdate: () => {
             el.textContent = formatCount(o.v, d)
           },
         })
       })
 
-      // plain blocks rise
-      const rise = q("[data-rise]")
-      if (rise.length) {
-        gsap.set(rise, { autoAlpha: 0, y: 36 })
-        ScrollTrigger.batch(rise, {
-          start: "top 92%",
-          once: true,
-          onEnter: (b) => gsap.to(b, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.08, overwrite: true }),
-        })
-      }
+      // plain blocks rise and settle with scroll (up & down)
+      q("[data-rise]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { autoAlpha: 0, y: 36 },
+          { autoAlpha: 1, y: 0, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 94%", end: "top 50%", scrub: 0.5 } },
+        )
+      })
 
-      // skills tool icons pop in like tactile stamps
+      // skills tool icons pop in like tactile stamps (up & down)
       q(".mgn-tools").forEach((box) => {
         const items = box.querySelectorAll(".mgn-tool")
         if (!items.length) return
@@ -2513,11 +2511,11 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
           ease: "back.out(2)",
           stagger: 0.06,
           clearProps: "transform",
-          scrollTrigger: { trigger: box, start: "top 86%", once: true },
+          scrollTrigger: { trigger: box, start: "top 88%", end: "bottom 10%", toggleActions: "play reverse play reverse" },
         })
       })
 
-      // fun fact cards fan in with playful tilt
+      // fun fact cards fan in with playful tilt (up & down)
       q(".mgn-fact-grid").forEach((grid) => {
         const cards = grid.querySelectorAll(".mgn-fact")
         if (!cards.length) return
@@ -2530,21 +2528,20 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
           ease: "back.out(1.5)",
           stagger: 0.09,
           clearProps: "transform",
-          scrollTrigger: { trigger: grid, start: "top 86%", once: true },
+          scrollTrigger: { trigger: grid, start: "top 88%", end: "bottom 10%", toggleActions: "play reverse play reverse" },
         })
       })
 
-      // language rows slide in cleanly
+      // language rows scrub in cleanly (up & down)
       q(".mgn-langs").forEach((wrap) => {
         const rows = wrap.querySelectorAll(".mgn-lang")
         if (!rows.length) return
         gsap.from(rows, {
           x: -24,
           autoAlpha: 0,
-          duration: 0.7,
-          ease: "power3.out",
+          ease: "power2.out",
           stagger: 0.1,
-          scrollTrigger: { trigger: wrap, start: "top 88%", once: true },
+          scrollTrigger: { trigger: wrap, start: "top 90%", end: "top 45%", scrub: 0.55 },
         })
       })
 
