@@ -786,10 +786,10 @@ const CSS = `
 /* projects deal */
 .mgn-deal{display:block;height:calc(var(--mgn-h) * 2.3);padding:0}
 .mgn-deal-stage{position:sticky;top:0;height:var(--mgn-h);min-height:560px;display:flex;flex-direction:column;padding:clamp(70px,7.5cqi,120px) clamp(18px,5.2cqi,92px) clamp(30px,4cqi,60px);overflow:hidden}
-.mgn-deal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.mgn-deal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:clamp(18px,2.4cqi,36px)}
 .mgn-deal-note{position:relative;font-size:clamp(20px,2.1cqi,30px);max-width:12em;text-align:right;transform:rotate(-3deg);margin-top:.15em}
-.mgn-row{position:relative;flex:1;display:flex;justify-content:center;align-items:center;gap:clamp(14px,2.2cqi,36px);flex-wrap:nowrap;min-height:0;padding-top:clamp(48px,5.5cqi,78px)}
-.mgn-card{position:relative;flex:none;width:clamp(78px,12.8cqi,195px);display:flex;flex-direction:column;align-items:center;will-change:transform}
+.mgn-row{position:relative;flex:1;display:flex;justify-content:center;align-items:center;gap:clamp(14px,2.2cqi,36px);flex-wrap:nowrap;min-height:0;padding-top:clamp(58px,6.4cqi,90px)}
+.mgn-card{position:relative;flex:none;width:clamp(76px,11.8cqi,180px);display:flex;flex-direction:column;align-items:center;will-change:transform}
 .mgn-card>button{display:block;width:100%;border-radius:16%/7.4%;transition:transform .45s cubic-bezier(.2,.9,.2,1.2)}
 .mgn-card>button:hover,.mgn-card>button:focus-visible{transform:translateY(-12px) scale(1.04)}
 .mgn-card-label{margin-top:clamp(12px,1.4cqi,20px);font-size:clamp(14px,1.45cqi,21px);line-height:1.15;text-align:center;max-width:100%;white-space:normal}
