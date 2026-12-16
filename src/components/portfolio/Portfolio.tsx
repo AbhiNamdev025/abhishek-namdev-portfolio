@@ -681,7 +681,7 @@ const CSS = `
 
 /* chrome */
 .mgn-top{position:sticky;top:0;height:0;z-index:50;mix-blend-mode:difference;pointer-events:none}
-.mgn-bar{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:16px clamp(18px,5.2cqi,92px) 14px;color:#fff;font-size:12px;letter-spacing:.06em;pointer-events:auto}
+.mgn-bar{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(18px,5.2cqi,92px) 14px;color:#fff;font-size:12px;letter-spacing:.06em;pointer-events:auto}
 .mgn-bar-right{justify-self:end;display:flex;align-items:baseline;gap:12px}
 .mgn-bar-btn{position:relative;padding:4px 12px;letter-spacing:.06em}
 .mgn-bar-btn .mgn-mark{stroke:#fff;opacity:0;transition:opacity .25s}
@@ -911,9 +911,9 @@ const CSS = `
   .mgn-sig{right:1%;top:-1.1em;font-size:clamp(28px,7.2cqi,38px)}
   .mgn-pill-wrap{align-self:center;margin-right:0;max-width:calc(100vw - 44px);text-align:center}
   .mgn-pill{font-size:clamp(11px,3.1cqi,14px);white-space:normal}
-  .mgn-bar{grid-template-columns:auto 1fr;font-size:11px}
+  .mgn-bar{font-size:11px}
   .mgn-bar>:first-child{display:none}
-  .mgn-bar>:nth-child(2){justify-self:start}
+  .mgn-bar-right{margin-left:auto}
   .mgn-bar-name{display:none}
   .mgn-skill-list{columns:1}
   .mgn-index ol{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-template-rows:none}
@@ -2236,10 +2236,6 @@ function Chrome({ year, docLabel, name, items, secRef, onJump }: {
       <div className="mgn-top">
         <div className="mgn-bar">
           <span>{year}</span>
-          <button className="mgn-bar-btn" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => !o)}>
-            {docLabel}
-            <PenMark kind="oval" seed={4} padX={2} padY={2} />
-          </button>
           <span className="mgn-bar-right">
             <span className="mgn-bar-name">{name}</span>
             <span className="mgn-bar-sec" ref={secRef}>
