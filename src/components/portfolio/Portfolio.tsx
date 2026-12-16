@@ -909,7 +909,7 @@ const CSS = `
   .mgn-cover-doodles{display:block}
 }
 @container (max-width:520px){
-  .mgn-sig{right:2%;top:-1.18em;font-size:clamp(20px,5.5cqi,28px)}
+  .mgn-sig{right:1%;top:-1.1em;font-size:clamp(28px,7.2cqi,38px)}
   .mgn-pill-wrap{align-self:center;margin-right:0;max-width:calc(100vw - 44px);text-align:center}
   .mgn-pill{font-size:clamp(11px,3.1cqi,14px);white-space:normal}
   .mgn-bar{grid-template-columns:auto 1fr;font-size:11px}
