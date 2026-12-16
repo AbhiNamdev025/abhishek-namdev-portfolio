@@ -57,7 +57,7 @@ export const PORTFOLIO_DATA: PortfolioProps = {
     },
   ],
   cvUrl: CALL_URL,
-  cvNote: "scan to call 8307070250",
+  cvNote: "scan to call",
   languages: [
     { name: "Hindi", level: "native", value: 1 },
     { name: "English", level: "fluent", value: 0.92 },
@@ -304,7 +304,7 @@ export const PORTFOLIO_DATA: PortfolioProps = {
     { label: "Email", href: MAILTO_URL },
     { label: "GitHub", href: "https://github.com/AbhiNamdev025" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/abhinamdev025/" },
-    { label: "Call 8307070250", href: CALL_URL },
+    { label: "Call", href: CALL_URL },
     {
       label: "Samples Drive",
       href: "https://drive.google.com/drive/folders/1XwluQIK5tAXR2iP1ARj84_A-8cKR0DIh?usp=sharing",

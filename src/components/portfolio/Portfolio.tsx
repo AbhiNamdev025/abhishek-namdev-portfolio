@@ -2658,8 +2658,8 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
       {callHref && (
         <a
           href={callHref}
-          aria-label="Call 8307070250"
-          title="Call 8307070250"
+          aria-label="Call"
+          title="Call"
           style={{
             position: "fixed",
             right: "clamp(16px, 2.5vw, 28px)",
