@@ -900,6 +900,9 @@ const CSS = `
   .mgn-deal-head,.mgn-facts-head{flex-direction:column;align-items:flex-start}
   .mgn-facts-head .mgn-hd{order:-1}
   .mgn-deal-note{text-align:left}
+  .mgn-qr-wrap{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+  .mgn-cvnote{max-width:none}
+  .mgn-cvnote svg{margin:0 auto 6px}
   .mgn-fact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mgn-fact:nth-child(n){transform:none}
   .mgn-fact:nth-child(even){transform:translateY(26px)}
@@ -925,9 +928,6 @@ const CSS = `
   .mgn-links a{padding:5px 12px;border:1px solid color-mix(in oklab,var(--mgn-pen) 35%,transparent);border-radius:999px;font-size:16px;max-width:100%;background:color-mix(in oklab,var(--mgn-pen) 6%,transparent)}
   .mgn-links a .mgn-mk{display:none}
   .mgn-lang{grid-template-columns:5.5em 3em minmax(0,1fr)}
-  .mgn-qr-wrap{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
-  .mgn-cvnote{max-width:none}
-  .mgn-cvnote svg{margin:0 auto 6px}
 }
 @media (prefers-reduced-motion:reduce){
   .mgn-deal{height:auto}
