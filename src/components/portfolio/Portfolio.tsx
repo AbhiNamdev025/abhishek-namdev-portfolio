@@ -721,6 +721,15 @@ const CSS = `
 .mgn-hint{display:flex;align-items:center;gap:6px;font-family:var(--mgn-hand);font-size:22px;letter-spacing:0;color:var(--mgn-pen)}
 .mgn-hint svg{width:22px;height:40px;animation:mgn-bob 2.2s ease-in-out infinite}
 @keyframes mgn-bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
+.mgn-cover-doodles{display:none;position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.mgn-doodle{position:absolute;color:var(--mgn-pen);opacity:.62;will-change:transform}
+.mgn-doodle svg{display:block;width:100%;height:100%;overflow:visible}
+.mgn-doodle-tag{position:absolute;font-family:var(--mgn-hand);font-size:15px;line-height:1;color:var(--mgn-pen);opacity:.72;white-space:nowrap}
+.mgn-doodle--a{animation:mgn-float-a 6.5s ease-in-out infinite}
+.mgn-doodle--b{animation:mgn-float-b 7.8s ease-in-out infinite}
+.mgn-doodle--c{animation:mgn-float-a 8.6s ease-in-out infinite reverse}
+@keyframes mgn-float-a{0%,100%{transform:translate3d(0,0,0) rotate(var(--r,0deg))}50%{transform:translate3d(0,-9px,0) rotate(calc(var(--r,0deg) + 3deg))}}
+@keyframes mgn-float-b{0%,100%{transform:translate3d(0,0,0) rotate(var(--r,0deg))}50%{transform:translate3d(5px,-7px,0) rotate(calc(var(--r,0deg) - 4deg))}}
 
 /* hello */
 .mgn-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6cqi,110px);align-items:center;max-width:1500px;margin:0 auto}
@@ -888,6 +897,9 @@ const CSS = `
   .mgn-fact:nth-child(n){transform:none}
   .mgn-fact:nth-child(even){transform:translateY(26px)}
 }
+@container (max-width:720px){
+  .mgn-cover-doodles{display:block}
+}
 @container (max-width:520px){
   .mgn-bar{grid-template-columns:auto 1fr;font-size:11px}
   .mgn-bar>:first-child{display:none}
@@ -905,7 +917,7 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){
   .mgn-deal{height:auto}
   .mgn-deal-stage{position:relative;height:auto;min-height:var(--mgn-h)}
-  .mgn-hint svg,.mgn-fact:hover svg,.mgn-note-swap{animation:none}
+  .mgn-hint svg,.mgn-fact:hover svg,.mgn-note-swap,.mgn-doodle--a,.mgn-doodle--b,.mgn-doodle--c{animation:none}
   .mgn-index,.mgn-index[data-open=true]{transition:none}
   .mgn-portrait-img img,.mgn-tool,.mgn-card>button,.mgn-qr{transition:none}
 }
@@ -1525,6 +1537,72 @@ function Cover({ info, title, name, role, year, location, docLabel, inkTrail }: 
   return (
     <Sheet info={info} className="mgn-cover">
       <canvas ref={canvasRef} className="mgn-canvas" aria-hidden="true" />
+      <div className="mgn-cover-doodles" aria-hidden="true">
+        {/* Upper zone: floating hand-drawn dev & creative doodles */}
+        <div className="mgn-doodle mgn-doodle--a" style={{ top: "13%", left: "9%", width: 52, height: 38, ["--r" as string]: "-8deg" }}>
+          <svg viewBox="0 0 56 40" className="mgn-ink">
+            <path d="M18 10L6 20l12 10" />
+            <path d="M38 10l12 10-12 10" />
+            <path d="M31 7L24 33" />
+          </svg>
+          <span className="mgn-doodle-tag" style={{ top: "102%", left: "14%" }}>mern</span>
+        </div>
+
+        <div className="mgn-doodle mgn-doodle--b" style={{ top: "15%", right: "11%", width: 46, height: 42, ["--r" as string]: "9deg" }}>
+          <svg viewBox="0 0 48 44" className="mgn-ink">
+            <rect x="4" y="9" width="40" height="28" rx="6" />
+            <path d="M4 17h40" />
+            <path d="M13 9l4 8M25 9l4 8M36 9l3 6" />
+            <path d="M21 23l9 4.5-9 4.5z" style={{ fill: "var(--mgn-pen)", fillOpacity: 0.16 }} />
+          </svg>
+          <span className="mgn-doodle-tag" style={{ top: "-18px", right: "2px" }}>reels</span>
+        </div>
+
+        <div className="mgn-doodle mgn-doodle--c" style={{ top: "24%", left: "44%", width: 34, height: 34, ["--r" as string]: "-5deg", opacity: 0.48 }}>
+          <svg viewBox="0 0 36 36" className="mgn-ink">
+            <path d="M18 3c1 9 5 13 15 15-10 2-14 6-15 15-1-9-5-13-15-15 10-2 14-6 15-15z" style={{ fill: "var(--mgn-pen)", fillOpacity: 0.14 }} />
+          </svg>
+        </div>
+
+        <div className="mgn-doodle mgn-doodle--b" style={{ top: "27%", left: "16%", width: 38, height: 28, ["--r" as string]: "6deg", opacity: 0.45 }}>
+          <svg viewBox="0 0 42 28" className="mgn-ink">
+            <path d="M3 16c6-10 12 10 18 0s12 10 18 0" strokeDasharray="3 4" />
+          </svg>
+        </div>
+
+        {/* Lower zone: terminal, social growth, paper plane & sparkles */}
+        <div className="mgn-doodle mgn-doodle--b" style={{ bottom: "26%", left: "9%", width: 52, height: 40, ["--r" as string]: "-6deg" }}>
+          <svg viewBox="0 0 54 42" className="mgn-ink">
+            <rect x="3" y="4" width="48" height="34" rx="5" />
+            <path d="M3 13h48" />
+            <circle cx="10" cy="8.5" r="1.3" style={{ fill: "var(--mgn-pen)" }} />
+            <circle cx="16" cy="8.5" r="1.3" style={{ fill: "var(--mgn-pen)" }} />
+            <path d="M12 21l6 4.5-6 4.5M22 30h12" />
+          </svg>
+          <span className="mgn-doodle-tag" style={{ bottom: "-18px", left: "4px" }}>build</span>
+        </div>
+
+        <div className="mgn-doodle mgn-doodle--a" style={{ bottom: "25%", right: "10%", width: 46, height: 42, ["--r" as string]: "7deg" }}>
+          <svg viewBox="0 0 48 44" className="mgn-ink">
+            <path d="M24 37S7 26.5 7 15.5A8.5 8.5 0 0 1 24 12a8.5 8.5 0 0 1 17 3.5C41 26.5 24 37 24 37z" style={{ fill: "var(--mgn-pen)", fillOpacity: 0.14 }} />
+            <path d="M33 6l3-4M38 10l4-1" />
+          </svg>
+          <span className="mgn-doodle-tag" style={{ bottom: "-17px", right: "4px" }}>smm</span>
+        </div>
+
+        <div className="mgn-doodle mgn-doodle--c" style={{ bottom: "16%", left: "42%", width: 42, height: 34, ["--r" as string]: "-10deg", opacity: 0.52 }}>
+          <svg viewBox="0 0 44 36" className="mgn-ink">
+            <path d="M4 18L39 5 27 31l-7-9z" style={{ fill: "var(--mgn-pen)", fillOpacity: 0.1 }} />
+            <path d="M39 5L20 22" />
+          </svg>
+        </div>
+
+        <div className="mgn-doodle mgn-doodle--a" style={{ bottom: "15%", left: "16%", width: 22, height: 22, ["--r" as string]: "12deg", opacity: 0.45 }}>
+          <svg viewBox="0 0 24 24" className="mgn-ink">
+            <path d="M12 2v20M2 12h20" />
+          </svg>
+        </div>
+      </div>
       <div className="mgn-cover-in">
         <h1 className="mgn-display mgn-title" aria-label={title + " — " + name + ", " + role}>
           {chars.map((c, i) => (
