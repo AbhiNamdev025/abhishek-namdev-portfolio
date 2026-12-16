@@ -884,7 +884,7 @@ const CSS = `
 @container (max-width:860px){
   .mgn-two,.mgn-edu,.mgn-skills-top,.mgn-skills-low,.mgn-case,.mgn-thanks{grid-template-columns:minmax(0,1fr)}
   .mgn-case-wrap[data-flip=true] .mgn-case-copy{order:0}
-  .mgn-books{justify-self:start;width:min(80%,320px)}
+  .mgn-books{justify-self:center;margin-inline:auto;width:min(80%,320px)}
   .mgn-letter{justify-self:start}
   .mgn-hello-copy .mgn-p{text-align:left;hyphens:manual}
   .mgn-sig{right:2%}
@@ -912,7 +912,9 @@ const CSS = `
   .mgn-deal-stage{padding-top:64px}
   .mgn-card-tag{display:none}
   .mgn-lang{grid-template-columns:5.5em 3em minmax(0,1fr)}
-  .mgn-qr-wrap{grid-template-columns:minmax(0,1fr)}
+  .mgn-qr-wrap{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+  .mgn-cvnote{max-width:none}
+  .mgn-cvnote svg{margin:0 auto 6px}
 }
 @media (prefers-reduced-motion:reduce){
   .mgn-deal{height:auto}
