@@ -887,17 +887,16 @@ const CSS = `
 .mgn-foot button{font-family:var(--mgn-hand);font-size:21px;letter-spacing:0;color:var(--mgn-pen);display:flex;align-items:center;gap:6px}
 
 @container (max-width:860px){
-  .mgn-deal{height:auto}
-  .mgn-deal-stage{position:relative;height:auto;min-height:var(--mgn-h)}
   .mgn-two,.mgn-edu,.mgn-skills-top,.mgn-skills-low,.mgn-case,.mgn-thanks{grid-template-columns:minmax(0,1fr)}
   .mgn-case-wrap[data-flip=true] .mgn-case-copy{order:0}
   .mgn-books{justify-self:center;margin-inline:auto;width:min(80%,320px)}
   .mgn-letter{justify-self:start}
   .mgn-hello-copy .mgn-p{text-align:left;hyphens:manual}
   .mgn-sig{right:2%;top:-.85em}
-  .mgn-row{flex-wrap:wrap;align-content:center;gap:28px 18px;padding-top:24px}
-  .mgn-card{width:clamp(76px,25cqi,170px)}
+  .mgn-row{flex-wrap:wrap;align-content:center;gap:18px 14px;padding-top:10px}
+  .mgn-card{width:clamp(72px,22cqi,136px)}
   .mgn-card-tag{display:none}
+  .mgn-deal-head{margin-bottom:8px}
   .mgn-deal-head,.mgn-facts-head{flex-direction:column;align-items:flex-start}
   .mgn-facts-head .mgn-hd{order:-1}
   .mgn-deal-note{text-align:left}
@@ -918,9 +917,9 @@ const CSS = `
   .mgn-bar-name{display:none}
   .mgn-skill-list{columns:1}
   .mgn-index ol{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-template-rows:none}
-  .mgn-card{width:23cqi}
-  .mgn-row{gap:22px 12px}
-  .mgn-deal-stage{padding-top:64px}
+  .mgn-card{width:22cqi}
+  .mgn-row{gap:14px 12px;padding-top:4px}
+  .mgn-deal-stage{padding-top:58px;padding-bottom:16px}
   .mgn-card-tag{display:none}
   .mgn-links{gap:8px 10px}
   .mgn-links a{padding:5px 12px;border:1px solid color-mix(in oklab,var(--mgn-pen) 35%,transparent);border-radius:999px;font-size:16px;max-width:100%;background:color-mix(in oklab,var(--mgn-pen) 6%,transparent)}
@@ -2514,30 +2513,18 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
         )
       })
 
-      // the projects: a shuffled pile deals itself into a row on desktop, and fans in on mobile
+      // the projects: a shuffled pile deals itself into a row while the sheet holds still
       q(".mgn-deal").forEach((sec) => {
         const cards = Array.from(sec.querySelectorAll(".mgn-card")) as HTMLElement[]
         if (!cards.length) return
         const n = cards.length
-        const isCompact = root.clientWidth <= 860
-        if (isCompact) {
-          const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top 80%", once: true } })
-          play(
-            tl,
-            cards,
-            { y: 44, autoAlpha: 0, scale: 0.9, rotation: (i: number) => (i % 2 ? 5 : -5) },
-            { y: 0, autoAlpha: 1, scale: 1, rotation: 0, duration: 0.75, ease: "back.out(1.4)", stagger: 0.09 },
-            0,
-          )
-          return
-        }
         const toCentre = (el: HTMLElement, axis: "x" | "y") => {
           const row = el.parentElement as HTMLElement
           return axis === "x"
             ? row.clientWidth / 2 - (el.offsetLeft + el.offsetWidth / 2)
             : row.clientHeight / 2 - (el.offsetTop + el.offsetHeight / 2)
         }
-        const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top 75%", end: "bottom 88%", scrub: 0.7, invalidateOnRefresh: true } })
+        const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top top", end: "bottom bottom", scrub: 0.7, invalidateOnRefresh: true } })
         // the top card is dealt first; each tween is its own so every card starts in the pile
         cards.forEach((el, i) => {
           const o = pileOffset(i, n)
@@ -2545,12 +2532,12 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
             el,
             { x: () => toCentre(el, "x") + o.x, y: () => toCentre(el, "y") + o.y, rotation: o.r, scale: 0.9 },
             { x: 0, y: 0, rotation: 0, scale: 1, duration: 1, ease: "power2.inOut" },
-            0.15 + (n - 1 - i) * 0.14,
+            0.25 + (n - 1 - i) * 0.14,
           )
         })
         play(tl, sec.querySelectorAll(".mgn-card-write"), { clipPath: W0 }, { clipPath: W1, duration: 0.5, stagger: 0.08, ease: "none" }, ">-0.3")
         play(tl, sec.querySelectorAll(".mgn-card-tag .mgn-draw"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.4, stagger: 0.04, ease: "none" }, "<0.1")
-        tl.to({}, { duration: 0.35 })
+        tl.to({}, { duration: 0.4 })
       })
 
       // case studies: the side phones fan out from behind, the front one turns to face you, all parallax
