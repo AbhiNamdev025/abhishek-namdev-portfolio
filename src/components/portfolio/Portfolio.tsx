@@ -2176,14 +2176,14 @@ function Thanks({ info, thanks, portrait, name, email, emailHref, links, letter,
                 <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
                 <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
               </svg>
-              Download CV
+              Download Resume
             </a>
             <a className="mgn-cv-btn" href="/Abhi_Namdev_Resume.pdf" target="_blank" rel="noreferrer">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
                 <circle cx="12" cy="12" r="3" />
               </svg>
-              View CV
+              View Resume
             </a>
           </div>
         </div>
