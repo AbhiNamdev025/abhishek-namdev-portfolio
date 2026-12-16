@@ -703,7 +703,7 @@ const CSS = `
 .mgn-cover{display:grid;place-items:center;overflow:hidden;padding-top:60px;touch-action:pan-y}
 .mgn-canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;z-index:3}
 .mgn-cover-in{position:relative;display:flex;flex-direction:column;align-items:center}
-.mgn-title{display:flex;white-space:nowrap;font-size:clamp(78px,21.5cqi,370px);color:var(--fg);margin:0;position:relative;z-index:1}
+.mgn-title{display:flex;white-space:nowrap;font-size:clamp(54px,19.5cqi,370px);color:var(--fg);margin:0;position:relative;z-index:1}
 .mgn-l{position:relative;display:inline-block;will-change:transform}
 .mgn-lc{display:inline-block;overflow:hidden;padding:.08em .015em .16em;margin:-.08em -.015em -.16em}
 .mgn-li{display:inline-block}
@@ -887,6 +887,8 @@ const CSS = `
 .mgn-foot button{font-family:var(--mgn-hand);font-size:21px;letter-spacing:0;color:var(--mgn-pen);display:flex;align-items:center;gap:6px}
 
 @container (max-width:860px){
+  .mgn-deal{height:auto}
+  .mgn-deal-stage{position:relative;height:auto;min-height:var(--mgn-h)}
   .mgn-two,.mgn-edu,.mgn-skills-top,.mgn-skills-low,.mgn-case,.mgn-thanks{grid-template-columns:minmax(0,1fr)}
   .mgn-case-wrap[data-flip=true] .mgn-case-copy{order:0}
   .mgn-books{justify-self:center;margin-inline:auto;width:min(80%,320px)}
@@ -907,7 +909,9 @@ const CSS = `
   .mgn-cover-doodles{display:block}
 }
 @container (max-width:520px){
-  .mgn-sig{right:2%;top:-1.18em;font-size:clamp(22px,6cqi,30px)}
+  .mgn-sig{right:2%;top:-1.18em;font-size:clamp(20px,5.5cqi,28px)}
+  .mgn-pill-wrap{align-self:center;margin-right:0;max-width:calc(100vw - 44px);text-align:center}
+  .mgn-pill{font-size:clamp(11px,3.1cqi,14px);white-space:normal}
   .mgn-bar{grid-template-columns:auto 1fr;font-size:11px}
   .mgn-bar>:first-child{display:none}
   .mgn-bar>:nth-child(2){justify-self:start}
@@ -919,7 +923,7 @@ const CSS = `
   .mgn-deal-stage{padding-top:64px}
   .mgn-card-tag{display:none}
   .mgn-links{gap:8px 10px}
-  .mgn-links a{padding:5px 12px;border:1px solid color-mix(in oklab,var(--mgn-pen) 35%,transparent);border-radius:999px;font-size:17px;background:color-mix(in oklab,var(--mgn-pen) 6%,transparent)}
+  .mgn-links a{padding:5px 12px;border:1px solid color-mix(in oklab,var(--mgn-pen) 35%,transparent);border-radius:999px;font-size:16px;max-width:100%;background:color-mix(in oklab,var(--mgn-pen) 6%,transparent)}
   .mgn-links a .mgn-mk{display:none}
   .mgn-lang{grid-template-columns:5.5em 3em minmax(0,1fr)}
   .mgn-qr-wrap{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
