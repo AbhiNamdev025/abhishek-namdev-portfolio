@@ -1707,7 +1707,7 @@ function Hello({ info, portrait, traits, greeting, bio, name }: {
     <Sheet info={info}>
       <div className="mgn-two">
         <div className="mgn-traits" data-ink onPointerMove={move} onPointerLeave={leave}>
-          <div className="mgn-portrait" ref={pic}>
+          <div className="mgn-portrait" ref={pic} data-rise>
             <div className="mgn-portrait-img">{portrait && <img src={photo(portrait, 720)} alt={name} loading="lazy" decoding="async" />}</div>
             <PenMark kind="box" seed={21} padX={10} padY={10} />
             <PenMark kind="box" seed={22} padX={16} padY={16} />
@@ -1727,7 +1727,7 @@ function Hello({ info, portrait, traits, greeting, bio, name }: {
         </div>
         <div className="mgn-hello-copy">
           <Heading text={greeting} seed={10} />
-          <p className="mgn-p" data-ink>
+          <p className="mgn-p" data-ink data-rise>
             <Marked text={bio} seed={100} />
           </p>
         </div>
@@ -1795,7 +1795,7 @@ function Education({ info, intro, education, experience, cvUrl, cvNote, language
         </div>
         <div>
           {cvUrl && (
-            <div className="mgn-qr-wrap" data-ink>
+            <div className="mgn-qr-wrap" data-ink data-rise>
               <a className="mgn-qr" href={cvUrl} target="_blank" rel="noreferrer" aria-label={"Open my CV: " + cvUrl}>
                 <span className="mgn-qr-tag">
                   <span className="mgn-write">scan me</span>
@@ -1811,7 +1811,7 @@ function Education({ info, intro, education, experience, cvUrl, cvNote, language
             </div>
           )}
           {languages.length > 0 && (
-            <div className="mgn-langs" data-ink>
+            <div className="mgn-langs" data-ink data-rise>
               <h3>Languages</h3>
               {languages.map((l, i) => (
                 <div className="mgn-lang" key={i}>
@@ -1842,7 +1842,7 @@ function Skills({ info, tools, toolNote, intro, skills, books, booksNote }: {
         <div className="mgn-skills-top">
           <div>
             <Heading text="Skills" seed={12} />
-            <div className="mgn-tools" data-ink onPointerLeave={() => setOn(-1)}>
+            <div className="mgn-tools" data-ink data-rise onPointerLeave={() => setOn(-1)}>
               {tools.map((t, i) => (
                 <button
                   key={i}
@@ -1867,7 +1867,7 @@ function Skills({ info, tools, toolNote, intro, skills, books, booksNote }: {
             </div>
           </div>
           {books.length > 0 && (
-            <div className="mgn-books" data-ink>
+            <div className="mgn-books" data-ink data-rise>
               <BookStack books={books} />
               <div className="mgn-books-note mgn-hand">
                 <span className="mgn-write">{booksNote}</span>
@@ -1948,7 +1948,7 @@ function Case({ info, p, i, flip }: { info: SheetInfo; p: MgnProject; i: number;
   return (
     <Sheet info={info} className="mgn-case-wrap" flip={flip}>
       <div className="mgn-case">
-        <div className="mgn-case-copy">
+        <div className="mgn-case-copy" data-rise>
           <div className="mgn-eyebrow mgn-hand" data-ink>
             <span className="mgn-write">
               {pad2(i + 1)}
@@ -1956,7 +1956,7 @@ function Case({ info, p, i, flip }: { info: SheetInfo; p: MgnProject; i: number;
             </span>
           </div>
           <Heading text={p.name} seed={40 + i} className="mgn-case-title" />
-          <p className="mgn-p" data-ink>
+          <p className="mgn-p" data-ink data-rise>
             <Marked text={p.summary} seed={200 + i * 11} />
           </p>
           {p.challenge && (
@@ -1994,7 +1994,7 @@ function Case({ info, p, i, flip }: { info: SheetInfo; p: MgnProject; i: number;
             </a>
           )}
         </div>
-        <div className="mgn-trio" style={p.layout === "desktop" || p.layout === "links" || p.layout === "single" || (p.videos && p.videos.length > 0) ? { aspectRatio: "auto", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", gap: "18px" } : undefined}>
+        <div className="mgn-trio" data-rise={p.layout === "desktop" || p.layout === "links" || p.layout === "single" || (p.videos && p.videos.length > 0) ? "" : undefined} style={p.layout === "desktop" || p.layout === "links" || p.layout === "single" || (p.videos && p.videos.length > 0) ? { aspectRatio: "auto", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", gap: "18px" } : undefined}>
           {p.layout === "desktop" ? (
             <div style={{ display: "flex", flexDirection: "column", gap: "16px", width: "100%" }}>
               {(p.desktopImage ? [p.desktopImage] : p.images.slice(0, 1)).map((src, idx) => (
@@ -2120,7 +2120,7 @@ function Facts({ info, facts, note }: { info: SheetInfo; facts: MgnFact[]; note:
         </div>
         <div className="mgn-fact-grid">
           {facts.map((f, i) => (
-            <button className="mgn-fact" key={i} data-ink onClick={redraw} aria-label={f.text + " (draw again)"}>
+            <button className="mgn-fact" key={i} data-ink data-rise onClick={redraw} aria-label={f.text + " (draw again)"}>
               <Doodle kind={f.doodle} />
               <span className="mgn-fact-t mgn-hand">
                 <span className="mgn-write">{f.text}</span>
@@ -2144,14 +2144,14 @@ function Thanks({ info, thanks, portrait, name, email, emailHref, links, letter,
       <div className="mgn-thanks">
         <div>
           {portrait && (
-            <div className="mgn-avatar" data-ink>
+            <div className="mgn-avatar" data-ink data-rise>
               <img src={photo(portrait, 320)} alt={name} loading="lazy" decoding="async" />
               <PenMark kind="oval" seed={80} padX={9} padY={9} />
             </div>
           )}
           <Heading text={thanks} seed={16} className="mgn-thanks-title" />
           {email && (
-            <div className="mgn-touch">
+            <div className="mgn-touch" data-rise>
               <b>Get in touch:</b>
               <a className="mgn-email" href={mailUrl} aria-label={"Email " + email}>
                 {email}
@@ -2160,7 +2160,7 @@ function Thanks({ info, thanks, portrait, name, email, emailHref, links, letter,
             </div>
           )}
           {links.length > 0 && (
-            <div className="mgn-links">
+            <div className="mgn-links" data-rise>
               {links.map((l, i) => (
                 <a key={i} href={l.href} target="_blank" rel="noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "7px" }}>
                   <LinkIcon href={l.href} label={l.label} />
@@ -2170,7 +2170,7 @@ function Thanks({ info, thanks, portrait, name, email, emailHref, links, letter,
               ))}
             </div>
           )}
-          <div className="mgn-cv-actions">
+          <div className="mgn-cv-actions" data-rise>
             <a className="mgn-cv-btn" href="/Abhi_Namdev_Resume.pdf" download="Abhi_Namdev_Resume.pdf">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
@@ -2201,7 +2201,7 @@ function Thanks({ info, thanks, portrait, name, email, emailHref, links, letter,
           )}
         </div>
       </div>
-      <footer className="mgn-foot">
+      <footer className="mgn-foot" data-rise>
         <span>
           {title} {year}
         </span>
@@ -2514,18 +2514,30 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
         )
       })
 
-      // the projects: a shuffled pile deals itself into a row while the sheet holds still
+      // the projects: a shuffled pile deals itself into a row on desktop, and fans in on mobile
       q(".mgn-deal").forEach((sec) => {
         const cards = Array.from(sec.querySelectorAll(".mgn-card")) as HTMLElement[]
         if (!cards.length) return
         const n = cards.length
+        const isCompact = root.clientWidth <= 860
+        if (isCompact) {
+          const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top 80%", once: true } })
+          play(
+            tl,
+            cards,
+            { y: 44, autoAlpha: 0, scale: 0.9, rotation: (i: number) => (i % 2 ? 5 : -5) },
+            { y: 0, autoAlpha: 1, scale: 1, rotation: 0, duration: 0.75, ease: "back.out(1.4)", stagger: 0.09 },
+            0,
+          )
+          return
+        }
         const toCentre = (el: HTMLElement, axis: "x" | "y") => {
           const row = el.parentElement as HTMLElement
           return axis === "x"
             ? row.clientWidth / 2 - (el.offsetLeft + el.offsetWidth / 2)
             : row.clientHeight / 2 - (el.offsetTop + el.offsetHeight / 2)
         }
-        const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top top", end: "bottom bottom", scrub: 0.7, invalidateOnRefresh: true } })
+        const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top 75%", end: "bottom 88%", scrub: 0.7, invalidateOnRefresh: true } })
         // the top card is dealt first; each tween is its own so every card starts in the pile
         cards.forEach((el, i) => {
           const o = pileOffset(i, n)
@@ -2533,12 +2545,12 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
             el,
             { x: () => toCentre(el, "x") + o.x, y: () => toCentre(el, "y") + o.y, rotation: o.r, scale: 0.9 },
             { x: 0, y: 0, rotation: 0, scale: 1, duration: 1, ease: "power2.inOut" },
-            0.25 + (n - 1 - i) * 0.14,
+            0.15 + (n - 1 - i) * 0.14,
           )
         })
         play(tl, sec.querySelectorAll(".mgn-card-write"), { clipPath: W0 }, { clipPath: W1, duration: 0.5, stagger: 0.08, ease: "none" }, ">-0.3")
         play(tl, sec.querySelectorAll(".mgn-card-tag .mgn-draw"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.4, stagger: 0.04, ease: "none" }, "<0.1")
-        tl.to({}, { duration: 0.4 })
+        tl.to({}, { duration: 0.35 })
       })
 
       // case studies: the side phones fan out from behind, the front one turns to face you, all parallax
